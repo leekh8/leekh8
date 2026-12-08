@@ -206,7 +206,7 @@
 | **React 버그 해부** | [stale closure](https://leekh8.github.io/react-stale-closure-timer/), [useCallback deps](https://leekh8.github.io/react-useCallback-deps/), [백그라운드 탭 타이머 드리프트](https://leekh8.github.io/react-background-timer-drift/), [react-beautiful-dnd + StrictMode](https://leekh8.github.io/react-beautiful-dnd-strictmode/) |
 | **보안 자동화** | [보안 권고문 RSS 수집기](https://leekh8.github.io/security-advisory-rss-watcher/), [Nuclei 스캔 비결정성 추적](https://leekh8.github.io/nuclei-ssh-maxstartups/) |
 | **네트워크 기초** | [OSI 7계층](https://leekh8.github.io/osi-7-layers/), [NAT 완전 정복](https://leekh8.github.io/nat-deep-dive/), [DNS 완전 정복](https://leekh8.github.io/dns-deep-dive/) |
-| **웹 보안 기초** | OWASP Top 10, API Security, LLM Top 10, JWT/OAuth/세션, [상대 손패가 WebSocket으로 전송되고 있었다](https://leekh8.github.io/websocket-game-hidden-hand-leak/) |
+| **웹 보안 기초** | OWASP Top 10, API Security, LLM Top 10, JWT/OAuth/세션, [상대가 가진 카드 목록이 WebSocket으로 전송되고 있었다](https://leekh8.github.io/websocket-game-hidden-hand-leak/) |
 
 <br/>
 
