@@ -27,11 +27,11 @@
 ### [TestWeave](https://github.com/leekh8/TestWeave)
 **웹 보안 회귀 스캐너**
 
-- baseline 대비 `REGRESSION` / `FIXED` / `NEW` 판정, 만료일 있는 위험 수용 대장
+- 기준 결과와 비교해 `REGRESSION` / `FIXED` / `NEW` 판정, 위험 수용 기록에 만료일
 - 보안 헤더, TLS, 쿠키를 **지시어 단위로 파싱**해 값의 강도까지 검증
   (HSTS는 https 응답에서만 인정, CSP 와일드카드 script 소스 FAIL, TLS 1.2 미만 FAIL, `SameSite=None`은 `Secure` 필수)
-- 스캐너 자체 SSRF 가드: 사설 대역, IPv6 ULA, NAT64 안의 메타데이터 주소까지 차단
-- 대상이 계속 죽어 있으면 게이트가 매 회차 실패 (초록불 착시 방지)
+- 스캐너 자체 SSRF 방어: 사설 대역, IPv6 ULA, NAT64 안의 메타데이터 주소까지 차단
+- 대상이 계속 응답하지 않으면 매 회차 실패로 처리 (잘못된 통과 방지)
 - GitHub Actions 일일 자동 스캔, 테스트 130
 
 `Spring Boot` `Java 17` `JUnit`
@@ -43,10 +43,10 @@
 **보안 권고문 수집기**
 
 - KISA 보호나라 + Fortinet PSIRT RSS 정기 수집
-- **신규 권고문만** 탐지 (UNIQUE 제약 dedup), 발송 실패분은 큐에 남아 재시도
+- UNIQUE 제약으로 중복을 막아 **새 권고문만** 탐지, 보내지 못한 알림은 큐에 남겨 재시도
 - 알림 채널 2개: GitHub 이슈(Secrets 불필요), Gmail
-- 피드를 바깥 입력으로 취급: 엔티티 선언 거절, 크기 상한, 마크다운과 로그 명령 주입 차단
-- **의존성 0**, Python 표준 라이브러리만. 테스트 44
+- 피드를 외부 입력으로 처리: 엔티티 선언 거절, 크기 제한, 마크다운과 로그 명령 주입 차단
+- **Python 표준 라이브러리만 사용**. 테스트 51개
 - GitHub Actions 일일 자동 실행
 
 `Python` `GitHub Actions`
@@ -66,9 +66,9 @@
 ### [Site-Mapper](https://github.com/leekh8/Site-Mapper)
 **사이트맵(sitemap.xml) 생성기**
 
-- URL 입력 → 동일 호스트 링크 수집 → 표준 sitemap 렌더
+- 입력한 URL과 호스트가 같은 링크를 모아 표준 형식의 사이트맵 생성
 - 브라우저에서 미리보기, 복사, 다운로드
-- 사용자 입력 URL을 다루므로 SSRF 가드 적용
+- 사용자가 입력한 URL을 처리하므로 SSRF 방어 적용
 
 `Node` `Express` `Puppeteer`
 
@@ -78,9 +78,9 @@
 ### [vmpulse](https://github.com/leekh8/vmpulse)
 **vSphere 인벤토리 수집 CLI**
 
-- vCenter VM 목록, 헬스체크 조회 후 CSV 내보내기
-- TLS 검증 기본, 리다이렉트로 세션 토큰 유출 차단, CSV 수식 주입 방지
-- 의존성 0 (표준 라이브러리만). Google Sheets 동기화는 다음 단계
+- vCenter에서 VM 목록과 상태 점검 결과를 조회해 CSV로 내보내기
+- TLS 검증 기본 적용, 리디렉션으로 세션 토큰이 새는 것과 CSV 수식 주입 방지
+- 표준 라이브러리만 사용. Google Sheets 동기화는 추가 예정
 
 `Python`
 
@@ -90,9 +90,9 @@
 ### [MeetScribe](https://github.com/leekh8/MeetScribe)
 **회의 녹음 → 마크다운 회의록**
 
-- **완전 오프라인 STT**: 오디오가 기기 밖으로 안 나감
+- **오프라인 음성 인식**: 오디오를 기기 안에서만 처리
 - faster-whisper 전사 → 도메인 용어 교정 → 화자 분리 → 요약
-- 전사, 교정, 렌더는 네트워크 없이 동작
+- 받아쓰기, 교정, 회의록 생성은 네트워크 없이 동작
 
 `Python` `faster-whisper` `pyannote`
 
@@ -109,7 +109,7 @@
 ### [MD-GGU](https://github.com/leekh8/MD-GGU)
 **마크다운 문서 관리 플랫폼** | [▶ Live](https://mdggu-front.onrender.com/)
 
-- 규칙 기반 요약, 이모지, 참고링크 자동 추출
+- 규칙 기반 요약, 이모지, 참고 링크 자동 추출
 - JWT 인증 (Access + Refresh)
 - KaTeX 수식, 다크모드, i18n
 
@@ -121,7 +121,7 @@
 ### [TimeTrack](https://github.com/leekh8/TimeTrack)
 **뽀모도로 타이머 + TODO** | [▶ Live](https://time-track-psi.vercel.app/)
 
-- 백그라운드 탭 타이머 드리프트 해결 (벽시계 재계산)
+- 현재 시각 기준으로 다시 계산해 백그라운드 탭의 타이머 오차 해결
 - 드래그 정렬, 다국어, 다크모드
 
 `React` `Express`
@@ -146,7 +146,7 @@
 **실시간 채팅** | [▶ Live](https://flutter-8ebe9.web.app/)
 
 - Firebase Auth + Firestore 실시간 구독
-- 본인 uid로만 작성하는 보안 규칙
+- 자신의 uid로만 작성할 수 있게 제한하는 보안 규칙
 
 `Flutter` `Firebase`
 
@@ -161,10 +161,10 @@
 <td width="33%" valign="top">
 
 ### [finimondo](https://github.com/leekh8/finimondo)
-**카드 셰딩 게임, 오프라인 싱글** | [▶ Live](https://leekh8.github.io/finimondo/)
+**카드를 먼저 다 내면 이기는 게임, 오프라인 1인** | [▶ Live](https://leekh8.github.io/finimondo/)
 
 - 규칙 엔진 = UI와 분리된 순수 함수
-- AI 3인, 드로우 중첩, 덱 재활용
+- AI 상대 3명, 뽑을 장수 누적, 덱 재사용
 - 단위 테스트 14
 
 `Flutter` `Dart`
@@ -176,7 +176,7 @@
 **실시간 멀티플레이 카드 배틀** | [▶ Live](https://finimondo-web.onrender.com/)
 
 - WebSocket 기반 방 생성, 대전
-- 룰 엔진 단위 테스트
+- 규칙 엔진 단위 테스트
 
 `Node` `React` `WebSocket`
 
@@ -199,11 +199,11 @@
 
 ## 📝 Tech Blog | [leekh8.github.io](https://leekh8.github.io/)
 
-> 실무에서 만난 버그를 원인까지 추적해 기록, **57편** (주 1회)
+> 실무에서 만난 버그의 원인을 추적해 주 1회 기록. 총 **57편**
 
 | 시리즈 | 글 |
 |---|---|
-| **React 버그 해부** | [stale closure](https://leekh8.github.io/react-stale-closure-timer/), [useCallback deps](https://leekh8.github.io/react-useCallback-deps/), [백그라운드 탭 타이머 드리프트](https://leekh8.github.io/react-background-timer-drift/), [react-beautiful-dnd + StrictMode](https://leekh8.github.io/react-beautiful-dnd-strictmode/) |
+| **React 버그 원인 분석** | [stale closure](https://leekh8.github.io/react-stale-closure-timer/), [useCallback deps](https://leekh8.github.io/react-useCallback-deps/), [백그라운드 탭 타이머 드리프트](https://leekh8.github.io/react-background-timer-drift/), [react-beautiful-dnd + StrictMode](https://leekh8.github.io/react-beautiful-dnd-strictmode/) |
 | **보안 자동화** | [보안 권고문 RSS 수집기](https://leekh8.github.io/security-advisory-rss-watcher/), [Nuclei 스캔 비결정성 추적](https://leekh8.github.io/nuclei-ssh-maxstartups/) |
 | **네트워크 기초** | [OSI 7계층](https://leekh8.github.io/osi-7-layers/), [NAT 완전 정복](https://leekh8.github.io/nat-deep-dive/), [DNS 완전 정복](https://leekh8.github.io/dns-deep-dive/) |
 | **웹 보안 기초** | OWASP Top 10, API Security, LLM Top 10, JWT/OAuth/세션, [상대가 가진 카드 목록이 WebSocket으로 전송되고 있었다](https://leekh8.github.io/websocket-game-hidden-hand-leak/) |
