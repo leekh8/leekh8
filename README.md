@@ -32,7 +32,8 @@
   (HSTS는 https 응답에서만 인정, CSP 와일드카드 script 소스 FAIL, TLS 1.2 미만 FAIL, `SameSite=None`은 `Secure` 필수)
 - 스캐너 자체 SSRF 방어: 사설 대역, IPv6 ULA, NAT64 안의 메타데이터 주소까지 차단
 - 대상이 계속 응답하지 않으면 매 회차 실패로 처리 (잘못된 통과 방지)
-- GitHub Actions 일일 자동 스캔, 테스트 130
+- 결과를 SARIF 로 내보내 GitHub Security 탭에 경고로 등록, URL 의 토큰 파라미터는 가려서 기록
+- GitHub Actions 일일 자동 스캔, 테스트 147
 
 `Spring Boot` `Java 17` `JUnit`
 
@@ -42,11 +43,11 @@
 ### [advisory-watcher](https://github.com/leekh8/advisory-watcher)
 **보안 권고문 수집기**
 
-- KISA 보호나라 + Fortinet PSIRT RSS 정기 수집
+- KISA 보호나라, Fortinet PSIRT, CISA KEV(실제 악용 확인 취약점) 매일 수집
 - UNIQUE 제약으로 중복을 막아 **새 권고문만** 탐지, 보내지 못한 알림은 큐에 남겨 재시도
 - 알림 채널 2개: GitHub 이슈(Secrets 불필요), Gmail
 - 피드를 외부 입력으로 처리: 엔티티 선언 거절, 크기 제한, 마크다운과 로그 명령 주입 차단
-- **Python 표준 라이브러리만 사용**. 테스트 51개
+- **Python 표준 라이브러리만 사용**. 테스트 55개
 - GitHub Actions 일일 자동 실행
 
 `Python` `GitHub Actions`
@@ -78,7 +79,7 @@
 ### [vmpulse](https://github.com/leekh8/vmpulse)
 **vSphere 인벤토리 수집 CLI**
 
-- vCenter에서 VM 목록과 상태 점검 결과를 조회해 CSV로 내보내기
+- vCenter에서 VM 목록, 전원 상태, VMware Tools 상태를 조회해 CSV로 내보내기
 - TLS 검증 기본 적용, 리디렉션으로 세션 토큰이 새는 것과 CSV 수식 주입 방지
 - 표준 라이브러리만 사용. Google Sheets 동기화는 추가 예정
 
