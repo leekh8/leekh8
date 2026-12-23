@@ -79,8 +79,8 @@
 ### [vmpulse](https://github.com/leekh8/vmpulse)
 **vSphere 인벤토리 수집 CLI**
 
-- vCenter에서 VM 목록, 전원 상태, VMware Tools 상태를 조회해 CSV로 내보내기
-- TLS 검증 기본 적용, 리디렉션으로 세션 토큰이 새는 것과 CSV 수식 주입 방지
+- vCenter 여러 대와 단독 ESXi 호스트에서 VM 목록, 전원 상태, VMware Tools 상태를 조회해 CSV로 내보내기 (ESXi는 실서버 로그인 검증 전)
+- TLS 검증 기본 적용, 인증서 지문 고정, 리디렉션으로 세션 토큰이 새는 것과 CSV 수식 주입 방지
 - 표준 라이브러리만 사용. Google Sheets 동기화는 추가 예정
 
 `Python`
